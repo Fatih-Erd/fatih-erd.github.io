@@ -12,7 +12,7 @@ function image(key,alt,size='100vw',lazy=false){
  const srcset=window.files?'':sizes.map(w=>url(w)+' '+w+'w').join(', ')
  return `<img src="${url(sizes[0])}" ${srcset?'srcset="'+srcset+'" sizes="'+size+'"':''} alt="${alt}" ${lazy?'loading="lazy"':'decoding="async"'}>`
 }
-if(window.files)for(const a of document.querySelectorAll('.book'))a.href=source('Portfolio_Erdogan_Fatih.pdf')
+
 if(window.files) $('.reader').href=source('book.html')
 if(cv)$('footer nav').insertAdjacentHTML('beforeend',`<a href="${cv}" target="_blank" rel="noopener">CV ↗</a>`)
 
@@ -231,7 +231,7 @@ function render(){
  window.scrollTo(0,0);page.focus({preventScroll:true})
 }
 document.addEventListener('keydown',e=>{
- if(cinema.open||['SELECT','INPUT'].includes(e.target.tagName)||e.target.tagName==='VIDEO'||e.altKey||e.ctrlKey||e.metaKey)return
+ if(cinema.open||['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||e.target.tagName==='VIDEO'||e.altKey||e.ctrlKey||e.metaKey)return
  const step=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0
  if(step&&(dialog.open||(!project&&visible))){e.preventDefault();project?gallery(pos+step):slide(index+step)}
  if(e.key==='Escape'&&project&&!dialog.open)location.hash='work'
@@ -389,4 +389,45 @@ tint()
  },{passive:true})
  addEventListener('resize',fit);addEventListener('blur',stop)
  document.addEventListener('visibilitychange',stop);motion.addEventListener('change',stop)
+})()
+
+;(()=>{
+const arrow=(left)=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path transform="rotate('+(left?180:0)+' 12 12)" d="M3 12H21M14 5L21 12L14 19"/></svg>'
+document.querySelectorAll('.arrows button,#tools button').forEach(btn=>{
+ const ch=btn.textContent.trim()
+ if(['←','→'].includes(ch))btn.innerHTML=arrow(ch==='←')
+})
+const back=document.querySelector('.workBack')
+back.firstChild.remove()
+back.insertAdjacentHTML('afterbegin',arrow(true))
+const form=document.querySelector('#inquiry'), out=form.querySelector('#feedback'),button=form.querySelector('button')
+const endpoint=form.dataset.endpoint.trim()
+const active=/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint)
+if(active){
+ button.textContent='Send message ↗'
+ form.querySelector('#privacy').textContent='Formspree processes your email and message to deliver your inquiry to Fatih.'
+}
+form.oninput=()=>{out.textContent='';form.elements.message.setCustomValidity('')}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ if(button.disabled||form.elements._gotcha.value)return
+ const data=new FormData(form),msg=data.get('message').trim()
+ if(!msg){form.elements.message.setCustomValidity('Please enter a message.');form.reportValidity();return}
+ if(!active){
+ const uri='mailto:fatih.e.pro@gmail.com?subject='+encodeURIComponent(data.get('subject'))+'&body='+encodeURIComponent(msg+'\n\nReply to: '+data.get('email'))
+ out.textContent='Nothing sent yet. Send from your email app, or copy your message to fatih.e.pro@gmail.com.'
+ if(uri.length<1950)location.href=uri
+ else out.textContent='Draft too long for an email link. Copy your message to fatih.e.pro@gmail.com.'
+ return
+ }
+ button.disabled=true
+ out.textContent='Sending…'
+ try{
+ const r=await fetch(endpoint,{method:'POST',body:data,headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)})
+ if(!r.ok||!(await r.json()).ok)throw Error()
+ form.reset()
+ out.textContent='Message accepted. Thank you for getting in touch.'
+ }catch{out.textContent='Delivery unconfirmed. Your message is still here. Try again or email Fatih directly.'}
+ finally{button.disabled=false}
+}
 })()

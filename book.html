@@ -5,23 +5,35 @@ header{position:sticky;top:0;background:#111;padding:14px;display:flex;align-ite
 a,button{font:inherit;color:inherit}button{background:#292929;border:0;padding:10px 16px;cursor:pointer}a{color:#d8bb84}
 main{width:min(100%,1440px);margin:auto}
 img{display:block;width:100%;height:auto;margin:16px auto;box-shadow:0 4px 18px #0005}
-</style>
-<header><a href="Portfolio_Erdogan_Fatih.pdf" target="_blank" rel="noopener">Original PDF ↗</a><button aria-label="Zoom out">−</button><output>100%</output><button aria-label="Zoom in">+</button></header>
+body{background:#09090a}header{z-index:2;gap:8px;background:#101011}button,select{border-radius:30px;background:#262627;color:white;font-size:16px;padding:10px 14px;border:0}select{max-width:40vw}figure:last-child{margin-bottom:calc(100vh - 56.25vw)}figure{position:relative;margin:16px 0}img{margin:0}figure a{position:absolute}figure a:hover,figure a:focus-visible{outline:2px solid #efbd76;background:#efbd7622}button{display:grid;place-items:center;width:42px;height:42px;padding:0}button:disabled{opacity:.35}
+@media(max-width:600px){header{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;justify-items:center;padding:6px;gap:4px}select{grid-column:2/4;width:100%;max-width:none}header a{grid-row:2;grid-column:1}}button svg{display:block}</style>
+<header><a href="./index.html#work">Work</a><button aria-label="Previous page"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M12 3L6 9L12 15" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><select aria-label="Page"></select><button aria-label="Next page"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 3L12 9L6 15" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button aria-label="Zoom out"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 9H16" stroke="currentColor" stroke-width="2"/></svg></button><output>100%</output><button aria-label="Zoom in"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 9H16M9 2V16" stroke="currentColor" stroke-width="2"/></svg></button></header>
 <main></main>
 <script>
-const pages=['Sleeping Necron','Dacia','Magmatic','Evasion Quest','Highland','Ghost of Tsushima','Dark Fantasy Tower','Old Medieval Chest','Viking props']
-const main=document.querySelector('main')
-pages.forEach((title,i)=>{
- const image=new Image(2160,1215)
- image.alt='Portfolio page '+(i+1)+' — '+title
- image.loading=i?'lazy':'eager'
- image.src='book/'+(i+1)+'.webp'
- main.append(image)
+const links=[[["https://www.artstation.com/kiteokusai", 3.75, 95.1852, 10.8548, 97.963], ["https://www.youtube.com/watch?v=tAmJu6dRnzo", 13.3333, 95.1852, 19.4239, 97.963], ["mailto:fatih.e.pro@gmail.com", 22.3958, 95.1852, 34.3585, 97.963], ["https://www.artstation.com/artwork/RK2xnA", 82.0833, 95.1852, 96.08, 97.963]], [["https://www.artstation.com/artwork/vboXy3", 87.3585, 15.9259, 96.6667, 18.7037], ["https://www.artstation.com/kiteokusai", 3.6458, 20.7407, 33.8542, 74.4444], ["https://www.artstation.com/kiteokusai", 34.8958, 20.7407, 65.1042, 74.4444], ["https://www.artstation.com/kiteokusai", 66.1458, 20.7407, 96.3542, 74.4444], ["https://www.superbien.studio/projects/dacia-paris-motor-show-en", 63.3333, 89.6296, 76.1911, 92.2222], ["https://www.artstation.com/kiteokusai", 17.0833, 95.9259, 23.4985, 98.5185], ["https://www.youtube.com/watch?v=tAmJu6dRnzo", 26.0417, 95.9259, 31.544, 98.5185], ["mailto:fatih.e.pro@gmail.com", 35.4167, 95.9259, 46.2039, 98.5185]], [["https://www.artstation.com/artwork/x3nLdE", 87.3585, 15.9259, 96.6667, 18.7037], ["https://www.artstation.com/artwork/QK4YW8", 3.6458, 20.7407, 33.8542, 71.1111], ["https://www.artstation.com/artwork/x3nLdE", 34.8958, 20.7407, 65.1042, 71.1111], ["https://www.artstation.com/artwork/wrXnOO", 66.1458, 20.7407, 96.3542, 71.1111], ["https://www.superbien.studio/projects/ephemera-magmatic", 3.6458, 89.0741, 15.6256, 91.6667], ["https://www.artstation.com/kiteokusai", 17.0833, 95.9259, 23.4985, 98.5185], ["https://www.youtube.com/watch?v=tAmJu6dRnzo", 26.0417, 95.9259, 31.544, 98.5185], ["mailto:fatih.e.pro@gmail.com", 35.4167, 95.9259, 46.2039, 98.5185]], [["https://www.superbien.studio/projects/westfield-interactive-game", 87.3585, 15.9259, 96.6667, 18.7037], ["https://www.artstation.com/kiteokusai", 17.0833, 95.9259, 23.4985, 98.5185], ["https://www.youtube.com/watch?v=tAmJu6dRnzo", 26.0417, 95.9259, 31.544, 98.5185], ["mailto:fatih.e.pro@gmail.com", 35.4167, 95.9259, 46.2039, 98.5185]], [["https://www.therookies.co/entries/14997", 87.3585, 15.9259, 96.6667, 18.7037], ["https://www.artstation.com/kiteokusai", 17.0833, 95.9259, 23.4985, 98.5185], ["https://www.youtube.com/watch?v=tAmJu6dRnzo", 26.0417, 95.9259, 31.544, 98.5185], ["mailto:fatih.e.pro@gmail.com", 35.4167, 95.9259, 46.2039, 98.5185]], [["https://www.artstation.com/artwork/8e4Lm6", 87.3585, 15.9259, 96.6667, 18.7037], ["https://www.artstation.com/kiteokusai", 17.0833, 95.9259, 23.4985, 98.5185], ["https://www.youtube.com/watch?v=tAmJu6dRnzo", 26.0417, 95.9259, 31.544, 98.5185], ["mailto:fatih.e.pro@gmail.com", 35.4167, 95.9259, 46.2039, 98.5185]], [["https://www.artstation.com/artwork/RyZqdW", 87.3585, 15.9259, 96.6667, 18.7037], ["https://www.artstation.com/kiteokusai", 17.0833, 95.9259, 23.4985, 98.5185], ["https://www.youtube.com/watch?v=tAmJu6dRnzo", 26.0417, 95.9259, 31.544, 98.5185], ["mailto:fatih.e.pro@gmail.com", 35.4167, 95.9259, 46.2039, 98.5185]], [["https://www.artstation.com/artwork/kQ9V2z", 87.3585, 15.9259, 96.6667, 18.7037], ["https://www.artstation.com/kiteokusai", 17.0833, 95.9259, 23.4985, 98.5185], ["https://www.youtube.com/watch?v=tAmJu6dRnzo", 26.0417, 95.9259, 31.544, 98.5185], ["mailto:fatih.e.pro@gmail.com", 35.4167, 95.9259, 46.2039, 98.5185]], [["https://www.artstation.com/artwork/m8br8Z", 3.6458, 90.1852, 11.0159, 92.7778], ["https://www.artstation.com/artwork/29VBkA", 50.9375, 90.1852, 56.915, 92.7778], ["https://www.artstation.com/kiteokusai", 17.0833, 95.9259, 23.4985, 98.5185], ["https://www.youtube.com/watch?v=tAmJu6dRnzo", 26.0417, 95.9259, 31.544, 98.5185], ["mailto:fatih.e.pro@gmail.com", 35.4167, 95.9259, 46.2039, 98.5185]]]
+const titles=['Sleeping Necron','Dacia','Magmatic','Evasion Quest','Highland','Ghost of Tsushima','Dark Fantasy Tower','Old Medieval Chest','Viking props']
+const main=document.querySelector('main'),sel=document.querySelector('select'),head=document.querySelector('header'),[prev,next,minus,plus]=document.querySelectorAll('button')
+titles.forEach((title,i)=>{
+ sel.add(new Option((i+1)+' / '+title,i))
+ const f=document.createElement('figure'),im=new Image(2160,1215)
+ im.src='book/'+(i+1)+'.webp';im.alt=title;im.loading=i?'lazy':'eager';f.append(im)
+ links[i].forEach(([url,x,y,r,b])=>{
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',title+' · '+url)
+ Object.assign(a.style,{left:x+'%',top:y+'%',width:(r-x)+'%',height:(b-y)+'%'})
+ f.append(a)
+ })
+ main.append(f)
 })
+function sync(){
+ const edge=head.offsetHeight+16
+ let i=0
+ for(const f of main.children)if(f.getBoundingClientRect().top<=edge)i++
+ sel.selectedIndex=Math.max(0,i-1);prev.disabled=sel.selectedIndex===0;next.disabled=sel.selectedIndex===8
+}
+function go(i){const f=main.children[i];if(f)scrollTo(0,f.offsetTop-head.offsetHeight-8)}
+prev.onclick=()=>go(sel.selectedIndex-1);next.onclick=()=>go(sel.selectedIndex+1);sel.onchange=()=>go(sel.selectedIndex)
 let size=100
-document.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
- size=Math.min(400,Math.max(50,size+(i?25:-25)))
- main.style.width='min('+size+'%,'+size*14.4+'px)'
- document.querySelector('output').textContent=size+'%'
-})
+function zoom(d){const i=sel.selectedIndex;size=Math.min(400,Math.max(50,size+d));main.style.width='min('+size+'%,'+size*14.4+'px)';document.querySelector('output').textContent=size+'%';go(i)}
+minus.onclick=()=>zoom(-25);plus.onclick=()=>zoom(25)
+addEventListener('scroll',sync);addEventListener('resize',sync);sync()
 </script></html>
