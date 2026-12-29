@@ -2,7 +2,26 @@ const $=s=>document.querySelector(s)
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const source=name=>name.endsWith('.mp4') ? window.videoBase+name : name
 const number=n=>String(n).padStart(2,'0')
-const href=p=>'#project-'+p.id
+const slugs={necron:'sleeping-necron',europe:'dacia-european-canyon',magmatic:'ephemera-magmatic',sbm:'monte-carlo-wine-cellars',marie:'marie-blanc',america:'dacia-american-canyon',dacia:'dacia-european-forest',westfield:'westfield-evasion-quest',highland:'highland',tsushima:'ghost-of-tsushima-study',chest:'old-medieval-chest',shield:'viking-shield',axe:'viking-axe',tower:'dark-fantasy-tower',warhammer:'warhammer-props'}
+const href=p=>'/work/'+slugs[p.id]+'/'
+const legacy=hash=>projects.find(p=>hash==='#project-'+p.id)
+for(const p of projects)for(const [k,v] of Object.entries(p.links))if(legacy(v))p.links[k]=href(legacy(v))
+const siteRoot='https://fatih-erd.github.io/'
+const homeTitle='Fatih Erdogan | Freelance 3D Environment Artist · Unreal Engine · Paris'
+function metadata(p){
+ const url=p?siteRoot+href(p).slice(1):siteRoot
+ const title=p?p.title+' | Fatih Erdogan · 3D Artist':homeTitle
+ const desc=p?p.title+' — '+p.role+' by Fatih Erdogan. '+p.story.split('. ')[0].replace(/\.$/,'')+'.':'Fatih Erdogan is a freelance 3D environment artist based in Paris, France. Explore Unreal Engine 5 game environments, props, lighting and interactive previs.'
+ const person={'@type':'Person','@id':siteRoot+'#fatih-erdogan',name:'Fatih Erdogan',url:siteRoot,jobTitle:'Freelance 3D Environment Artist',homeLocation:{'@type':'City',name:'Paris',containedInPlace:{'@type':'Country',name:'France'}},sameAs:['https://www.artstation.com/kiteokusai'],knowsAbout:['Unreal Engine 5','Environment art','Level art','Lighting','Interactive previsualization','3D props'],subjectOf:{'@type':'CreativeWork',name:'Fatih Erdogan — Showreel 2025',url:'https://www.youtube.com/watch?v=tAmJu6dRnzo'}}
+ const schema={'@context':'https://schema.org',name:title,url,description:desc,inLanguage:'en',...(p?{'@type':'CreativeWork',contributor:person,creditText:p.credits,image:siteRoot+'img/'+(p.cover||Object.keys(p.frames)[0])+'-'+widths[p.cover||Object.keys(p.frames)[0]][0]+'.webp'}:{'@type':'ProfilePage',mainEntity:person})}
+ document.title=title
+ $('link[rel=canonical]').href=url
+ for(const el of document.querySelectorAll('meta[name=description],meta[name="twitter:description"],meta[property="og:description"]'))el.content=desc
+ for(const el of document.querySelectorAll('meta[name="twitter:title"],meta[property="og:title"]'))el.content=title
+ $('meta[property="og:url"]').content=url
+ $('#structured').textContent=JSON.stringify(schema)
+}
+
 const frames=p=>Object.keys(p.frames)
 const clips=Object.fromEntries('necron progress river clearing solo interaction dawn vines reception giant awakening dome pair010 pair020 pair040 portrait euro1 euro2 euro3 euro4 euromap usa1 usa2 usa3 usa4 forestmap servo street giantwall steam interior lamp west venue lavaroom forestroom'.split(' ').map(k=>[k,k]))
 function image(key,alt,size='100vw',lazy=false){
@@ -142,7 +161,7 @@ function filter(tag){
  $('sup').textContent=number(list.length)
  $('#groups').innerHTML=list.map((p,i)=>{
  const key=p.cover||frames(p)[0]
- return `<a class="card ${p.id}" style="--order:${i};--pop:${p.color||'#d8bb84'}" href="${href(p)}"><div class="tile">${image(key,p.frames[key],'(max-width:620px) 94vw,(max-width:940px) 46vw,31vw',true)}${clips[frames(p)[0]]?'<b></b>':''}</div><h4>${p.title}<span>↗</span></h4><p>${p.role}</p></a>`
+ return `<a class="card ${p.id}" style="--order:${i};--pop:${p.color||'#d8bb84'}" href="${href(p)}"><div class="tile">${image(key,p.frames[key],'(max-width:620px) 94vw,(max-width:940px) 46vw,31vw',true)}${clips[frames(p)[0]]?'<b></b>':''}</div><h3>${p.title}<span>↗</span></h3><p>${p.role}</p></a>`
  }).join('')
 }
 for(const tag of ['All','Environments','Games','Props','Immersive','Characters']){
@@ -194,13 +213,18 @@ dialog.onclose=()=>page.querySelectorAll('.stream video').forEach(v=>{auto.unobs
 function render(){
  auto.disconnect()
  if(dialog.open)dialog.close()
- project=projects.find(p=>href(p)===location.hash)
+ const old=legacy(location.hash)
+ if(old)history.replaceState(null,'',href(old))
+ if(location.pathname.endsWith('/index.html'))history.replaceState(history.state,'',location.pathname.slice(0,-10)+location.search+location.hash)
+ project=projects.find(p=>href(p)===location.pathname)
+ metadata(project)
+ dispatchEvent(new Event('route'))
  $('main').hidden=!!project
  page.hidden=!project
  document.body.classList.toggle('detail',!!project)
  for(const v of page.querySelectorAll('video')){v.pause();v.removeAttribute('src');v.load()}
  page.innerHTML=''
- document.title='Fatih Erdogan — '+(project?.title||'Environment & Level Artist')
+
  if(!project&&!$('#scene .current'))slide(0)
  if(cinema.open)cinema.close()
  playback()
@@ -216,8 +240,8 @@ function render(){
  }
  page.style.setProperty('--pop',project.color||'#d8bb84')
  const p=project,next=projects[(projects.indexOf(p)+1)%projects.length]
- page.innerHTML=`<a href="#work">← Selected work</a><h1>${p.title}</h1><small>${p.category} / ${p.context}</small>
- <section class="info"><div><small>My role</small><h2>${p.role}</h2><p>${p.software}</p></div><div>${p.story}<p>${p.credits||''}</p><nav>${Object.entries(p.links).map(([label,url])=>`<a ${url.startsWith("#")?"":'target="_blank" rel="noopener"'} href="${url}">${label} ↗</a>`).join('')}</nav></div></section>
+ page.innerHTML=`<h1>${p.title}</h1><small>${p.category} / ${p.context}</small>
+ <section class="info"><div><small>My role</small><h2>${p.role}</h2><p>${p.software}</p></div><div>${p.story}<p>${p.credits||''}</p><nav>${Object.entries(p.links).map(([label,url])=>`<a ${url.startsWith("/")?"":'target="_blank" rel="noopener"'} href="${url}">${label} ↗</a>`).join('')}</nav></div></section>
  ${p.id==='marie'?'<div id="compare"></div>':''}
  <section class="stream">${frames(p).map((k,i)=>{
  const alt=p.frames[k],poster=source('img/'+k+'-'+widths[k].at(-1)+'.webp')
@@ -234,18 +258,28 @@ document.addEventListener('keydown',e=>{
  if(cinema.open||['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||e.target.tagName==='VIDEO'||e.altKey||e.ctrlKey||e.metaKey)return
  const step=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0
  if(step&&(dialog.open||(!project&&visible))){e.preventDefault();project?gallery(pos+step):slide(index+step)}
- if(e.key==='Escape'&&project&&!dialog.open)location.hash='work'
+ if(e.key==='Escape'&&project&&!dialog.open)$('.workBack').click()
 })
 document.addEventListener('click',e=>{
- const link=e.target.closest('a[href^="#"]')
- if(!link||e.ctrlKey||e.metaKey||e.shiftKey)return
+ const link=e.target.closest('a[href^="#"],a[href^="/work/"],#view:not([target])')
+ if(!link||link.origin!==location.origin||e.ctrlKey||e.metaKey||e.shiftKey)return
  e.preventDefault()
- if(link.classList.contains('card')){lastCard=link.hash;gridY=scrollY}
- if(link===view){lastCard=link.hash;gridY=null;cinema.close()}
- if(location.hash!==link.hash)history.pushState(null,'',link.hash)
+ if(link.hash&&link.hash!=='#work')lastCard=null
+ if(link.classList.contains('card')){lastCard=link.pathname;gridY=scrollY}
+ if(link===view){lastCard=link.pathname;gridY=null;cinema.close()}
+ const to=link.hash?'/'+link.hash:link.pathname
+ if(location.pathname+location.hash!==to){
+  history.replaceState({...history.state,y:scrollY},'')
+  history.pushState(null,'',to)
+ }
  render()
 })
-window.onhashchange=render
+history.scrollRestoration='manual'
+window.onpopstate=()=>{
+ lastCard=null
+ render()
+ if(history.state?.y!=null)scrollTo({top:history.state.y,behavior:'instant'})
+}
 window.addEventListener('pagehide',()=>{player.pause();document.querySelectorAll('video').forEach(v=>v.pause())})
 render()
 function compare(){
@@ -432,4 +466,24 @@ form.onsubmit=async e=>{
  }catch{retry.hidden=false;out.textContent='Delivery unconfirmed. Your message is still here. Try again or email Fatih directly.'}
  finally{button.disabled=false}
 }
+})()
+;(()=>{
+ const dock=$('#dock'),sections=['work','about','contact'].map(id=>document.getElementById(id))
+ let frame
+ function update(){
+  frame=0
+  const show=!project&&scrollY>Math.min(175,innerHeight*.22)&&$('.hero').getBoundingClientRect().bottom<innerHeight-92
+  dock.classList.toggle('shown',show)
+  dock.inert=!show
+  let active='work'
+  for(const section of sections)if(section.getBoundingClientRect().top<innerHeight*.44)active=section.id
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)active='contact'
+  for(const a of dock.children){
+   if(a.hash==='#'+active)a.setAttribute('aria-current','location')
+   else a.removeAttribute('aria-current')
+  }
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+ for(const event of ['scroll','resize','pageshow','route'])addEventListener(event,schedule,{passive:true})
+ update()
 })()

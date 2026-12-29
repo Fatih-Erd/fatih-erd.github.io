@@ -61,8 +61,8 @@ sup{margin-left:18px;color:var(--pop);vertical-align:top}
 .card:hover img{transform:scale(1.05)}
 .tile b{position:absolute;bottom:16px;left:16px;filter:drop-shadow(0 1px 4px #000);color:white}
 .marie img{object-position:center 48%}
-h4{font-size:clamp(21px,1.6vw,38px);font-weight:500;letter-spacing:-.045em;line-height:1.2;margin:16px 0 5px}
-h4 span{float:right;font-size:.9em}
+.card h3{font-size:clamp(21px,1.6vw,38px);font-weight:500;letter-spacing:-.045em;line-height:1.2;margin:16px 0 5px}
+.card h3 span{float:right;font-size:.9em}
 #about,.info,.faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw}
 #about,#contact,.bio section,.info{border-top:1px solid var(--line)}
 #about>div:first-child{align-self:start;position:sticky;top:6vw}
@@ -287,3 +287,21 @@ body:not(.detail) .workBack{display:none}
 #contact nav a:is(:hover,:focus-visible){color:var(--ink)}
 #contact nav a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 @media(max-width:760px){#contact nav a{font-size:clamp(30px,10vw,54px)}}
+#dock,.detail .workBack{position:fixed;z-index:14;left:50%;right:auto;top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;width:max-content;max-width:96vw;height:auto;gap:3px;padding:3px 8px;background:rgba(9,9,10,.84);backdrop-filter:blur(15px);border:1px solid #ffffff26;border-radius:32px;box-shadow:0 3px 18px #0003;font-size:13px;font-weight:500;letter-spacing:-.015em;color:#eee}
+#dock{opacity:0;visibility:hidden;transition:opacity .26s,visibility .26s}
+#dock.shown{opacity:1;visibility:visible}
+#dock a{display:grid;place-items:center;white-space:nowrap;min-height:44px;padding:0 clamp(7px,1.1vw,18px);border-radius:24px}
+#dock a[aria-current],#dock a:is(:hover,:focus-visible),.detail .workBack:hover{color:#edc17d;background:#e7bc7614}
+.detail .workBack{gap:8px;padding:0 18px;min-height:44px;color:#efc888}
+.detail .workBack span{display:inline;color:inherit}
+body.detail #dock,body:has(dialog[open],:fullscreen,form:focus-within) #dock,body:has(dialog[open],:fullscreen,form:focus-within) .workBack,html:fullscreen :is(#dock,.workBack){display:none}
+#contact{padding-bottom:calc(95px + env(safe-area-inset-bottom,0px))}
+html{scroll-padding-bottom:84px}
+.detail header{padding-top:clamp(14px,2.1vw,30px)}
+#about .bio [lang=fr]{font-size:.95em;color:#adaeb0}
+@media(max-width:370px){#dock{font-size:12px;padding-inline:4px}#dock a{padding-inline:6px}}
+@media(prefers-reduced-motion:reduce){#dock{transition:none}}
+
+.card h3:before{display:none}
+.detail:has(.stream video:hover,.stream video:focus-visible,.wipe:active) .workBack{visibility:hidden}
+@media(max-width:760px){.detail .workBack{top:max(9px,env(safe-area-inset-top));bottom:auto}.detail header{padding-top:64px}}
