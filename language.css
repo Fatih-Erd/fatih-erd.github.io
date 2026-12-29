@@ -1,0 +1,24 @@
+.locale{display:inline-flex;align-items:center;flex:none;gap:0;white-space:nowrap;color:#777;font:500 11px/1 Space,Arial,sans-serif;letter-spacing:.06em}
+.locale a{display:grid;place-items:center;position:relative;color:#bbb;text-decoration:none;min-width:36px;min-height:44px;transition:color .2s}
+.locale a[aria-current],.locale a:hover,.locale a:focus-visible{color:#edbf77}
+.locale a:focus-visible{outline:2px solid #edbf77;border-radius:4px}
+.locale a.preferred::after{content:'';position:absolute;bottom:7px;background:#dbad66;width:3px;height:3px;border-radius:50%}
+header>nav{margin-left:auto}
+header>.locale{margin-left:clamp(12px,2.5vw,44px);border-left:1px solid #ffffff30;padding-left:12px}
+html:lang(fr) .identity .label{letter-spacing:.1em}
+html:lang(fr) article h1{overflow-wrap:anywhere}
+html:lang(fr) #contact nav a{font-size:clamp(28px,4.1vw,76px)}
+@media(max-width:760px){
+ header>.locale{padding-left:4px;margin-left:8px}
+ .locale a{min-width:29px}
+ header>nav{gap:2.5vw;font-size:clamp(11px,3vw,14px);flex-wrap:nowrap}
+ header>nav a{white-space:nowrap}
+ html:lang(fr) .identity .label{font-size:clamp(9px,2.55vw,12px);letter-spacing:.085em}
+ html:lang(fr) #contact nav a{font-size:clamp(29px,9.6vw,54px)}
+ html:lang(fr) #dock{gap:0;font-size:12px;padding-inline:4px}
+ html:lang(fr) #dock a{padding-inline:7px}
+ html:lang(fr) #work .bar{align-items:flex-start;flex-direction:column;gap:12px}
+ html:lang(fr) .watch{padding-inline:11px;gap:7px}
+}
+@media(max-width:370px){header>.locale{margin-left:3px;padding-left:0;border:0}header>nav{gap:6px}.locale a{min-width:25px}.logo svg{width:28px}html:lang(fr) .films{gap:6px}}
+@media(prefers-reduced-motion:reduce){.locale a{transition:none}}
