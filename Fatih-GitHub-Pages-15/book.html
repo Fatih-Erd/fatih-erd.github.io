@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fatih Erdogan — Portfolio</title>
+<style>
+body{margin:0;background:#212222;color:#faf8f2;text-align:center;font:15px system-ui}
+header{position:sticky;top:0;background:#111;padding:14px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+a,button{font:inherit;color:inherit}button{background:#292929;border:0;padding:10px 16px;cursor:pointer}a{color:#d8bb84}
+main{width:min(100%,1440px);margin:auto}
+img{display:block;width:100%;height:auto;margin:16px auto;box-shadow:0 4px 18px #0005}
+</style>
+<header><a href="Portfolio_Erdogan_Fatih.pdf" target="_blank" rel="noopener">Original PDF ↗</a><button aria-label="Zoom out">−</button><output>100%</output><button aria-label="Zoom in">+</button></header>
+<main></main>
+<script>
+const pages=['Sleeping Necron','Dacia','Magmatic','Evasion Quest','Highland','Ghost of Tsushima','Dark Fantasy Tower','Old Medieval Chest','Viking props']
+const main=document.querySelector('main')
+pages.forEach((title,i)=>{
+ const image=new Image(2160,1215)
+ image.alt='Portfolio page '+(i+1)+' — '+title
+ image.loading=i?'lazy':'eager'
+ image.src='book/'+(i+1)+'.webp'
+ main.append(image)
+})
+let size=100
+document.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
+ size=Math.min(400,Math.max(50,size+(i?25:-25)))
+ main.style.width='min('+size+'%,'+size*14.4+'px)'
+ document.querySelector('output').textContent=size+'%'
+})
+</script></html>
