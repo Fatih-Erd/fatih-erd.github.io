@@ -348,11 +348,11 @@ tint()
   ctx.clearRect(0,0,innerWidth+2,innerHeight+2)
   for(const p of path){
    const u=Math.max(0,(t-p.t)/320),a=p.a+u*2.3
-   const size=31+u*38
+   const size=35+u*55
    ctx.save()
    ctx.translate(p.x+u*7*Math.sin(a),p.y-u*10+u*6*Math.cos(a*1.4))
    ctx.rotate(a+.5*Math.sin(p.a*2))
-   ctx.globalAlpha=.105*(1-u)**1.45
+   ctx.globalAlpha=.084*(1-u)**1.45
    ctx.drawImage(cloud,-size/2,-size/2,size,size)
    ctx.restore()
   }
@@ -365,7 +365,7 @@ tint()
   ring.setAttribute('aria-hidden','true')
   ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'
   document.body.append(ring)
-  setTimeout(()=>ring.remove(),265)
+  setTimeout(()=>ring.remove(),330)
  },{passive:true})
  addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse'||motion.matches||!fine.matches||document.hidden||cinema.open||dialog.open)return
@@ -408,7 +408,9 @@ if(active){
  form.querySelector('#privacy').textContent='Formspree processes your email and message to deliver your inquiry to Fatih.'
 }
 form.oninput=()=>{out.textContent='';form.elements.message.setCustomValidity('')}
+const retry=form.querySelector('#retryMail')
 form.onsubmit=async e=>{
+ retry.hidden=true
  e.preventDefault()
  if(button.disabled||form.elements._gotcha.value)return
  const data=new FormData(form),msg=data.get('message').trim()
@@ -427,7 +429,7 @@ form.onsubmit=async e=>{
  if(!r.ok||!(await r.json()).ok)throw Error()
  form.reset()
  out.textContent='Message accepted. Thank you for getting in touch.'
- }catch{out.textContent='Delivery unconfirmed. Your message is still here. Try again or email Fatih directly.'}
+ }catch{retry.hidden=false;out.textContent='Delivery unconfirmed. Your message is still here. Try again or email Fatih directly.'}
  finally{button.disabled=false}
 }
 })()
