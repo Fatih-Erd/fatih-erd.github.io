@@ -301,7 +301,11 @@ html{scroll-padding-bottom:84px}
 #about .bio [lang=fr]{font-size:.95em;color:#adaeb0}
 @media(max-width:370px){#dock{font-size:12px;padding-inline:4px}#dock a{padding-inline:6px}}
 @media(prefers-reduced-motion:reduce){#dock{transition:none}}
+/* Keep return reachable in the gutter while native media controls are visible. */
+@media(min-width:761px){
+ .detail .workBack{top:50%;left:2.5vw;bottom:auto;transform:translate(-50%,-50%);width:clamp(36px,4.5vw,46px);min-height:0;aspect-ratio:1;padding:0}
+ .detail .workBack span{display:none}
+}
 
 .card h3:before{display:none}
-.detail:has(.stream video:hover,.stream video:focus-visible,.wipe:active) .workBack{visibility:hidden}
 @media(max-width:760px){.detail .workBack{top:max(9px,env(safe-area-inset-top));bottom:auto}.detail header{padding-top:64px}}
