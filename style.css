@@ -306,6 +306,7 @@ html{scroll-padding-bottom:84px}
  .detail .workBack{top:50%;left:2.5vw;bottom:auto;transform:translate(-50%,-50%);width:clamp(36px,4.5vw,46px);min-height:0;aspect-ratio:1;padding:0}
  .detail .workBack span{display:none}
 }
+@media(max-width:760px){#contact{gap:30px}#inquiry label{margin-top:14px}#inquiry p{margin:12px 0}#inquiry h2{margin-bottom:18px}}
 
 .card h3:before{display:none}
 @media(max-width:760px){.detail .workBack{top:max(9px,env(safe-area-inset-top));bottom:auto}.detail header{padding-top:64px}}
