@@ -156,7 +156,7 @@ document.addEventListener('visibilitychange',playback)
 motion.onchange=()=>{paused=motion.matches;slide(index)}
 function filter(tag){
  for(const b of $('#filters').children)b.setAttribute('aria-pressed',b.textContent===tag)
- const list=projects.filter(p=>tag==='Tout'||tag===p.category)
+ const list=projects.filter(p=>tag==='Tout'||tag===p.category||(tag==='Environnements'&&p.category==='Immersion'))
  $('aside').hidden=tag!=='Jeux'
  $('sup').textContent=number(list.length)
  $('#groups').innerHTML=list.map((p,i)=>{
@@ -164,7 +164,7 @@ function filter(tag){
  return `<a class="card ${p.id}" style="--order:${i};--pop:${p.color||'#d8bb84'}" href="${href(p)}"><div class="tile">${image(key,p.frames[key],'(max-width:620px) 94vw,(max-width:940px) 46vw,31vw',true)}${clips[frames(p)[0]]?'<b></b>':''}</div><h3>${p.title}<span>↗</span></h3><p>${p.role}</p></a>`
  }).join('')
 }
-for(const tag of ['Tout','Environnements','Jeux','Objets','Immersion','Personnages']){
+for(const tag of ['Tout','Environnements','Jeux','Objets','Personnages']){
  const b=document.createElement('button')
  b.textContent=tag
  b.onclick=()=>filter(tag)
