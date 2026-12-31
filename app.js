@@ -8,6 +8,7 @@ const legacy=hash=>projects.find(p=>hash==='#project-'+p.id)
 for(const p of projects)for(const [k,v] of Object.entries(p.links))if(legacy(v))p.links[k]=href(legacy(v))
 const siteRoot='https://fatih-erd.github.io/'
 const homeTitle='Fatih Erdogan | Freelance 3D Environment Artist · Unreal Engine · Paris'
+if(!document.querySelector('#about a[href$="/services/"]'))document.querySelector('#about > div > p').outerHTML="<p>I’m a freelance 3D environment artist in Paris, France, available for remote work. My Unreal Engine 5 work spans the 40 Souls game demo and immersive installations with SUPERBIEN.</p><p><a style=\"color:var(--pop)\" href=\"/services/\"><u>3D Art services · Environment &amp; Level Art</u> ↗</a></p>"
 function metadata(p){
  const url=p?siteRoot+href(p).slice(1):siteRoot
  const title=p?p.title+' | Fatih Erdogan · 3D Artist':homeTitle

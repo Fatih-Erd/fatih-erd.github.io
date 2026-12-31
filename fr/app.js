@@ -8,6 +8,7 @@ const legacy=hash=>projects.find(p=>hash==='#project-'+p.id)
 for(const p of projects)for(const [k,v] of Object.entries(p.links))if(legacy(v))p.links[k]=href(legacy(v))
 const siteRoot='https://fatih-erd.github.io/'
 const homeTitle='Fatih Erdogan | Graphiste 3D freelance · Unreal Engine · Paris'
+if(!document.querySelector('#about a[href$="/services/"]'))document.querySelector('#about > div > p').outerHTML="<p>Graphiste 3D freelance à Paris, je travaille aussi à distance. Sous Unreal Engine 5, je crée les décors de la démo de jeu 40 Souls et j’ai contribué aux installations immersives de SUPERBIEN.</p><p><a style=\"color:var(--pop)\" href=\"/fr/services/\"><u>Services 3D Art · Environment Art et Level Art</u> ↗</a></p>"
 function metadata(p){
  const url=p?siteRoot+href(p).slice(1):siteRoot+'fr/'
  const title=p?p.title+' | Fatih Erdogan · Artiste 3D':homeTitle
